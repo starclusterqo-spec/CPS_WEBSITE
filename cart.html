@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camping Land | Your Cart</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="sub-page-bg">
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">Camping<span>Land</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+            <li><a href="aboutUs.html">About Us</a></li>
+            <li><a href="contactUs.html">Contact</a></li>
+            <li><a href="subscription.html">Subscription</a></li>
+        </ul>
+    </nav>
+
+    <main class="cart-container-page">
+        <h1 class="page-title">Your Shopping Cart</h1>
+        <div class="accent-line"></div>
+
+        <div id="empty-cart-message" class="glass empty-message-box">
+            <h2>Your cart is empty</h2>
+            <p>Looks like you haven't added any adventure gear yet.</p>
+            <a href="products.html" class="shop-link-btn">Start Shopping</a>
+        </div>
+
+        <div id="populated-cart-view" class="cart-content-layout" style="display: none;">
+            <div class="cart-items-list glass" id="cart-items-container">
+                </div>
+
+            <div class="cart-summary-card glass">
+                <h3>Order Summary</h3>
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="cart-subtotal">$0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping:</span>
+                    <span id="cart-shipping">Free</span>
+                </div>
+                <div class="summary-row total-row">
+                    <span>Total:</span>
+                    <span id="cart-total">$0.00</span>
+                </div>
+                <button id="checkout-btn" class="checkout-btn">Proceed to Checkout</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

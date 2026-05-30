@@ -1,0 +1,918 @@
+/* This targets the whole page */
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh; /* Changed from height to min-height */
+    background: linear-gradient(rgba(26, 11, 46, 0.7), rgba(26, 11, 46, 0.7)), 
+                url('images/forestland.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    overflow-x: hidden; /* Prevents side-scrolling */
+}
+
+/* Navigation Styling */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    /* This creates a fixed, perfect split: Logo on far left, links on far right */
+    justify-content: space-between; 
+    align-items: center;
+    /* 5% padding keeps items safely inside the screen margins */
+    padding: 20px 5%; 
+    background: rgba(255, 255, 255, 0.05); 
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 1000;
+    box-sizing: border-box; /* Forces padding to stay inside the 100% width */
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+    letter-spacing: 1px;
+    white-space: nowrap; /* Prevents "Camping Land" from breaking onto two lines */
+}
+
+.logo span {
+    color: #a29bfe;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    /* This is the magic property: adjustments below make sure everything fits */
+    gap: 35px; 
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: 0.3s ease;
+    white-space: nowrap; /* Forces "About Us" and "Subscription" to stay on one line */
+}
+
+/* Violet Hovering and Active State */
+.nav-links a:hover,
+.nav-links a.active {
+    color: #a29bfe;
+}
+
+/* Balancing the assignment navigation menu links */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px; /* Clean, horizontal spacing between each required link */
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: 0.3s ease;
+}
+
+/* Violet Hovering Effect */
+.nav-links a:hover,
+.nav-links a.active {
+    color: #a29bfe;
+}
+
+/* Navigation Links */
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-size: 0.95rem;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #a29bfe;
+}
+
+/* Icons and Badges */
+.nav-icons {
+    display: flex;
+    gap: 20px;
+    font-size: 1.2rem;
+}
+
+.icon-btn {
+    text-decoration: none;
+    position: relative;
+    cursor: pointer;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background: #a29bfe;
+    color: #1a0b2e;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 50%;
+}
+
+/* Violet Hovering Effect */
+.nav-links a:hover {
+    color: #a29bfe; /* Turns violet when touch it with the mouse */
+}
+
+
+/* Ensure the Hero section takes exactly the full screen height */
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 80px; /* Space for the fixed navbar */
+}
+
+/* Add padding to the Product Section so it doesn't touch the Hero */
+.product-section {
+    padding: 100px 10%;
+    text-align: center;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #ffffff;
+}
+
+/* Organize the Grid */
+/* Force exactly 4 products in a perfectly spaced row */
+.product-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important; /* Exactly 4 columns */
+    gap: 25px !important;                             /* Clean spacing between cards */
+    width: 90% !important;
+    margin: 0 auto !important;
+}
+
+/* Push the grid down so it sits neatly below the navbar */
+.product-container {
+    padding-top: 140px !important;
+    padding-bottom: 60px !important;
+}
+
+/* The Glassmorphism Effect */
+.glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 50px;
+    text-align: center;
+    max-width: 600px;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.cta-btn {
+    margin-top: 25px;
+    padding: 12px 30px;
+    background: #a29bfe;
+    border: none;
+    border-radius: 30px;
+    color: #1a0b2e;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cta-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(162, 155, 254, 0.3);
+}
+
+
+
+.product-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Keeps buttons aligned even if text length varies */
+    padding: 25px;
+    border-radius: 20px;
+    transition: all 0.4s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px; /* Fixed height for consistency */
+    object-fit: cover; /* Prevents image stretching */
+    border-radius: 12px;
+    margin-bottom: 15px;
+    background: rgba(255, 255, 255, 0.05); /* Placeholder color until add images */
+}
+
+.product-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: #a29bfe; /* Accent color */
+}
+
+.product-card p {
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+/* Subscription Page Specifics */
+.sub-page {
+    display: block; /* Overrides the flex centering used for the Hero */
+    padding: 80px 5%;
+}
+
+.back-link {
+    color: #a29bfe;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 40px;
+}
+
+.sub-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.pricing-grid {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end; /* Makes the middle card pop up higher */
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.price-card {
+    padding: 40px;
+    width: 300px;
+    text-align: center;
+    position: relative;
+}
+
+/* Make the middle card slightly bigger for emphasis */
+.price-card.featured {
+    border: 2px solid #a29bfe;
+    transform: scale(1.1);
+    background: rgba(162, 155, 254, 0.1);
+}
+
+.badge {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #a29bfe;
+    color: #1a0b2e;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.price {
+    font-size: 2.5rem;
+    margin: 20px 0;
+    font-weight: bold;
+}
+
+.price span {
+    font-size: 1rem;
+    font-weight: normal;
+}
+
+.price-card ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.price-card li {
+    margin: 10px 0;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.sub-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #a29bfe;
+    background: none;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.sub-btn:hover {
+    background: #a29bfe;
+    color: #1a0b2e;
+}
+
+/* Update your base footer class */
+.glass-footer {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 40px 10% 20px 10%; /* Reduced top padding from 60px to 40px */
+    margin-top: 40px; /* Reduced from 100px so it pulls upward on short pages */
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-brand p {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.6;
+}
+
+.footer-links h4, .footer-contact h4 {
+    margin-bottom: 20px;
+    color: #a29bfe; /* Violet accent */
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: white;
+    padding-left: 5px; /* Subtle movement effect */
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 20px;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+/* Background wrapper rule for secondary pages */
+.sub-page-bg {
+    background: linear-gradient(rgba(26, 11, 46, 0.8), rgba(26, 11, 46, 0.8)), 
+                url('images/forestland.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    padding: 100px 20px 40px 20px;
+    box-sizing: border-box;
+}
+
+/* About Us Layout Container */
+.about-container {
+    max-width: 800px;
+    width: 100%;
+}
+
+.about-card {
+    padding: 50px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.about-card h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    color: white;
+}
+
+.accent-line {
+    width: 60px;
+    height: 4px;
+    background: #a29bfe; /* Violet design highlight */
+    margin: 0 auto 30px auto;
+    border-radius: 2px;
+}
+
+.about-card p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    text-align: justify;
+    margin-bottom: 25px;
+}
+
+/* Infographic stat boxes row */
+.about-stats {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.stat-box h3 {
+    font-size: 2rem;
+    color: #a29bfe;
+    margin: 0 0 5px 0;
+}
+
+.stat-box p {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin: 0;
+}
+/* Contact Form Styling Specifications */
+.contact-container {
+    max-width: 550px;
+    width: 100%;
+}
+
+.contact-card {
+    padding: 40px;
+    border-radius: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.input-group label {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.input-group input, 
+.input-group textarea {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    padding: 12px;
+    color: white;
+    font-family: inherit;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+.input-group input:focus, 
+.input-group textarea:focus {
+    border-color: #a29bfe;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* Error message state (hidden initially) */
+.error-msg {
+    color: #ff7675;
+    font-size: 0.8rem;
+    margin-top: 5px;
+    display: none;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: #a29bfe;
+    border: none;
+    border-radius: 8px;
+    color: #1a0b2e;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+    margin-top: 10px;
+}
+
+.submit-btn:hover {
+    background: #b2aeff;
+    box-shadow: 0 0 15px rgba(162, 155, 254, 0.4);
+}
+
+/* Reviews Grid Styling Specifications */
+.reviews-container {
+    max-width: 1100px;
+    width: 100%;
+    text-align: center;
+}
+
+.page-title {
+    color: white;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.review-card {
+    padding: 30px;
+    border-radius: 16px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.stars {
+    color: #fdcb6e;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+.review-text {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1rem;
+    line-height: 1.6;
+    font-style: italic;
+    margin-bottom: 20px;
+}
+
+.reviewer-name {
+    color: #a29bfe;
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0;
+}
+/* Shopping Cart Layout Container Specifications */
+.cart-container-page {
+    max-width: 1200px;
+    width: 100%;
+    text-align: center;
+}
+
+.empty-message-box {
+    padding: 60px 40px;
+    max-width: 500px;
+    margin: 40px auto 0 auto;
+    border-radius: 16px;
+}
+
+.empty-message-box h2 {
+    color: white;
+    margin-bottom: 10px;
+}
+
+.empty-message-box p {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 30px;
+}
+
+.shop-link-btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background: #a29bfe;
+    color: #1a0b2e;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: 0.3s ease;
+}
+
+.shop-link-btn:hover {
+    background: #b2aeff;
+    box-shadow: 0 0 15px rgba(162, 155, 254, 0.4);
+}
+
+/* Flexbox side-by-side distribution layout for items vs summaries */
+.cart-content-layout {
+    display: flex;
+    gap: 30px;
+    text-align: left;
+    margin-top: 40px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.cart-items-list {
+    flex: 2;
+    min-width: 320px;
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.cart-summary-card {
+    flex: 1;
+    min-width: 300px;
+    border-radius: 16px;
+    padding: 30px;
+}
+
+/* Individual list entries styling rules */
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    gap: 20px;
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+.cart-item img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.item-details {
+    flex: 1;
+}
+
+.item-details h4 {
+    color: white;
+    font-size: 1.1rem;
+    margin: 0 0 5px 0;
+}
+
+.item-price {
+    color: #a29bfe;
+    font-weight: 600;
+    margin: 0;
+}
+
+.item-quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.item-quantity-controls input {
+    width: 60px;
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    color: white;
+    text-align: center;
+    font-size: 1rem;
+    outline: none;
+}
+
+.remove-item-btn {
+    background: none;
+    border: none;
+    color: #ff7675;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: 0.2s ease;
+}
+
+.remove-item-btn:hover {
+    color: #ff4757;
+    text-decoration: underline;
+}
+
+/* Financial summary blocks layout formatting rules */
+.cart-summary-card h3 {
+    color: white;
+    margin-top: 0;
+    margin-bottom: 25px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 15px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1rem;
+}
+
+.total-row {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 15px;
+    margin-top: 20px;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.total-row #cart-total {
+    color: #a29bfe;
+}
+
+.checkout-btn {
+    width: 100%;
+    padding: 14px;
+    background: #a29bfe;
+    border: none;
+    border-radius: 8px;
+    color: #1a0b2e;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: 0.3s ease;
+}
+
+.checkout-btn:hover {
+    background: #b2aeff;
+    box-shadow: 0 0 15px rgba(162, 155, 254, 0.4);
+}
+/* Search Input Container Layout formatting rules */
+.search-container {
+    margin-left: 40px;
+    margin-right: auto; /* Pushes the main navigation link list over to the far right */
+}
+
+#global-search {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 8px 18px;
+    color: white;
+    font-size: 0.9rem;
+    outline: none;
+    width: 220px;
+    transition: 0.3s ease;
+}
+
+#global-search:focus {
+    border-color: #a29bfe;
+    background: rgba(255, 255, 255, 0.15);
+    width: 260px; /* Subtle expansion on focus */
+}
+
+/* Ensure the layout wraps beautifully on smaller screen displays */
+@media (max-width: 900px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+    .search-container {
+        margin: 0;
+    }
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.social-link {
+    font-size: 1.1rem; /* Perfectly sizes the font icon */
+    color: white; /* Default icon color */
+    text-decoration: none;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.05); /* Violet Glass aesthetic matching background tint */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%; /* Smooth circle shape buttons */
+    transition: all 0.3s ease;
+}
+
+/* Hover effect remains consistent with your violet theme */
+.social-link:hover {
+    background: #a29bfe;
+    color: #1a0b2e; /* Changes the icon color itself when highlighted */
+    transform: translateY(-4px);
+    box-shadow: 0 5px 15px rgba(162, 155, 254, 0.4);
+}
+/* Keeps the overall page dynamic and flexible */
+.unified-body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* Update this block to balance the main spacing */
+.main-content-grow {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 20px; /* Reduced vertical padding slightly */
+}
+/* Direct fix for the contact page card layout */
+.contact-container {
+    padding-top: 100px !important;    /* Keeps it safely below the navbar */
+    padding-bottom: 40px !important;  /* Gives space before the footer starts */
+    min-height: calc(100vh - 350px); /* Dynamically scales the height area */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.contact-card.glass {
+    margin: 0 auto !important;
+    padding: 30px !important;         /* Tightens up the inner box spacing */
+    max-width: 450px !important;      /* Keeps the card slim and crisp */
+    width: 100%;
+}
+
+/* Shrink input heights slightly to keep the card compact */
+.contact-container .input-group {
+    margin-bottom: 12px !important;
+}
+
+/* Styling for the Homepage See More Button */
+.see-more-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 40px 0 60px 0; /* Creates clean breathing room above and below */
+    width: 100%;
+}
+
+.see-more-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(162, 155, 254, 0.15); /* Soft glowing violet background */
+    color: #ffffff;
+    text-decoration: none;
+    padding: 14px 32px;
+    border-radius: 30px; /* Rounded pill shape to stand out from cards */
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    border: 1px solid rgba(162, 155, 254, 0.4);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(162, 155, 254, 0.1);
+    cursor: pointer;
+}
+
+.see-more-btn:hover {
+    background: #a29bfe; /* Solid signature violet color on hover */
+    color: #0b0914;      /* Dark text on hover for maximum readability */
+    box-shadow: 0 8px 25px rgba(162, 155, 254, 0.4);
+    transform: translateY(-3px); /* Subtle hovering lifting effect */
+}
+
+.see-more-btn i {
+    transition: transform 0.3s ease;
+}
+
+.see-more-btn:hover i {
+    transform: translateX(5px); /* Arrow nudges right slightly on hover */
+}
