@@ -244,3 +244,30 @@ if (searchInput) {
         });
     });
 }
+// --- MOBILE HAMBURGER MENU DROPDOWN MECHANICS (Test Case 4.1) ---
+
+const menuBtn = document.getElementById('mobile-menu-btn');
+const navMenu = document.getElementById('nav-menu-list');
+
+if (menuBtn && navMenu) {
+    menuBtn.addEventListener('click', () => {
+        // Toggle our responsive utility layout styling class on or off
+        navMenu.classList.toggle('mobile-open');
+        
+        // Dynamically change the icon layout graphics between bars (≡) and close (X)
+        const icon = menuBtn.querySelector('i');
+        if (navMenu.classList.contains('mobile-open')) {
+            icon.className = "fa-solid fa-xmark";
+        } else {
+            icon.className = "fa-solid fa-bars";
+        }
+    });
+
+    // Close the menu automatically if the user clicks a navigation link
+    navMenu.addEventListener('click', (e) => {
+        if (e.target.tagName === 'A') {
+            navMenu.classList.remove('mobile-open');
+            menuBtn.querySelector('i').className = "fa-solid fa-bars";
+        }
+    });
+}

@@ -916,3 +916,68 @@ body {
 .see-more-btn:hover i {
     transform: translateX(5px); /* Arrow nudges right slightly on hover */
 }
+/* --- COMPACT MOBILE RESPONSIVE LAYOUT BREAKPOINT --- */
+
+/* The hamburger button is completely hidden on desktop monitors by default */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+@media (max-width: 768px) {
+    /* 1. Show the hamburger button menu option */
+    .menu-toggle {
+        display: block;
+        z-index: 1001;
+    }
+
+    /* 2. Reposition the search input area to fit smaller display limits */
+    .search-container {
+        margin-left: auto;
+        margin-right: 15px;
+    }
+    #global-search {
+        width: 140px;
+    }
+    #global-search:focus {
+        width: 160px;
+    }
+
+    /* 3. Transform the flat menu strip into a vertical glass slide-out drawer */
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%; /* Hidden off-screen to the right by default */
+        width: 70%;
+        height: 100vh;
+        background: rgba(26, 11, 46, 0.95); /* Deep solid violet tint backdrop layer */
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        transition: right 0.4s ease-in-out;
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+    }
+
+    /* 4. This class will be appended dynamically by JavaScript when clicked */
+    .nav-links.mobile-open {
+        right: 0; /* Slides the glass panel into full view */
+    }
+
+    /* 5. Clean up item sizes to match portable device view scales */
+    .nav-links a {
+        font-size: 1.2rem;
+    }
+    
+    /* Ensure broken imagery elements on home slide grids behave correctly */
+    .product-grid {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) !important;
+    }
+}
